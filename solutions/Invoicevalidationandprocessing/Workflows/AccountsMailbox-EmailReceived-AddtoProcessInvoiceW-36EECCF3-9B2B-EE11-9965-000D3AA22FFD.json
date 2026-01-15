@@ -1,39 +1,39 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataserviceforapps": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "autocoe_DataverseAutoCoESatellitecurrent"
-        },
-        "api": {
-          "name": "shared_commondataserviceforapps"
-        }
-      },
       "shared_office365": {
-        "runtimeSource": "embedded",
+        "api": {
+          "name": "shared_office365"
+        },
         "connection": {
           "connectionReferenceLogicalName": "mss_sharedoffice365_5cd95"
         },
+        "runtimeSource": "embedded"
+      },
+      "shared_commondataserviceforapps-1": {
         "api": {
-          "name": "shared_office365"
-        }
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "mss_sharedcommondataserviceforapps_b27c2"
+        },
+        "runtimeSource": "embedded"
       }
     },
     "definition": {
       "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "$connections": {
-          "defaultValue": {},
-          "type": "Object"
-        },
         "$authentication": {
           "defaultValue": {},
           "type": "SecureObject"
         },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
         "Project Invoice Validation - Work Queue ID (mss_ProjectInvoiceValidationWorkQueueID)": {
-          "defaultValue": "8395834a-982a-ee11-9965-6045bd1e843b",
+          "defaultValue": "39c779bd-f96f-ef11-a671-000d3a4f087a",
           "type": "String",
           "metadata": {
             "schemaName": "mss_ProjectInvoiceValidationWorkQueueID",
@@ -41,7 +41,7 @@
           }
         },
         "Project Invoice Validation - Shared Mailbox Address (mss_ProjectInvoiceValidationSharedMailboxAddress)": {
-          "defaultValue": "accountsmanagement@demopp003.onmicrosoft.com",
+          "defaultValue": "accountsmanagement@MngEnvMCAP472710.onmicrosoft.com",
           "type": "String",
           "metadata": {
             "schemaName": "mss_ProjectInvoiceValidationSharedMailboxAddress",
@@ -51,6 +51,21 @@
       },
       "triggers": {
         "When_an_Invoicing_Email_Arrives_in_Accounts_Shared_Mailbox": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "mailboxAddress": "@{parameters('Project Invoice Validation - Shared Mailbox Address (mss_ProjectInvoiceValidationSharedMailboxAddress)')};",
+              "importance": "Any",
+              "hasAttachments": true,
+              "includeAttachments": true,
+              "folderId": "Inbox"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "operationId": "SharedMailboxOnNewEmailV2",
+              "connectionName": "shared_office365"
+            }
+          },
           "recurrence": {
             "interval": 1,
             "frequency": "Minute"
@@ -58,38 +73,13 @@
           "splitOn": "@triggerOutputs()?['body/value']",
           "metadata": {
             "operationMetadataId": "864d7886-4002-4d2d-b886-41e9769bd61e"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_office365",
-              "operationId": "SharedMailboxOnNewEmailV2",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
-            },
-            "parameters": {
-              "mailboxAddress": "@{parameters('Project Invoice Validation - Shared Mailbox Address (mss_ProjectInvoiceValidationSharedMailboxAddress)')};",
-              "folderId": "Inbox",
-              "importance": "Any",
-              "hasAttachments": true,
-              "includeAttachments": true
-            },
-            "authentication": "@parameters('$authentication')"
           }
         }
       },
       "actions": {
         "Add_an_RPA_Task_to_the_Work_Queue": {
-          "runAfter": {},
-          "metadata": {
-            "operationMetadataId": "c3f94c90-e9f1-486a-9b22-449f8129e039"
-          },
           "type": "OpenApiConnection",
           "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps",
-              "operationId": "CreateRecord",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
             "parameters": {
               "entityName": "workqueueitems",
               "item/name": "Request: @{triggerOutputs()?['body/subject']}",
@@ -97,12 +87,20 @@
               "item/input": "@triggerOutputs()?['body/id']",
               "item/statuscode": 0
             },
-            "authentication": "@parameters('$authentication')"
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "connectionName": "shared_commondataserviceforapps-1"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "c3f94c90-e9f1-486a-9b22-449f8129e039"
           }
         }
       }
     },
-    "templateName": ""
+    "templateName": null
   },
   "schemaVersion": "1.0.0.0"
 }

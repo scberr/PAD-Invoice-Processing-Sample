@@ -411,7 +411,7 @@
               <Description description="" languagecode="1033" />
             </Descriptions>
             <options>
-              <option value="866530000" ExternalValue="">
+              <option value="866530000" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="Draft" languagecode="1033" />
                 </labels>
@@ -419,7 +419,7 @@
                   <Description description="" languagecode="1033" />
                 </Descriptions>
               </option>
-              <option value="866530001" ExternalValue="">
+              <option value="866530001" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="Requires Investigation" languagecode="1033" />
                 </labels>
@@ -427,7 +427,7 @@
                   <Description description="" languagecode="1033" />
                 </Descriptions>
               </option>
-              <option value="866530002" ExternalValue="">
+              <option value="866530002" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="Pending Approval" languagecode="1033" />
                 </labels>
@@ -435,7 +435,7 @@
                   <Description description="" languagecode="1033" />
                 </Descriptions>
               </option>
-              <option value="866530003" ExternalValue="">
+              <option value="866530003" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="Approved" languagecode="1033" />
                 </labels>
@@ -443,7 +443,7 @@
                   <Description description="" languagecode="1033" />
                 </Descriptions>
               </option>
-              <option value="866530004" ExternalValue="">
+              <option value="866530004" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="Rejected" languagecode="1033" />
                 </labels>
@@ -1314,7 +1314,7 @@
       <CanChangeHierarchicalRelationship>1</CanChangeHierarchicalRelationship>
       <EntityHelpUrlEnabled>0</EntityHelpUrlEnabled>
       <EntityHelpUrl></EntityHelpUrl>
-      <ChangeTrackingEnabled>0</ChangeTrackingEnabled>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
       <CanChangeTrackingBeEnabled>1</CanChangeTrackingBeEnabled>
       <IsEnabledForExternalChannels>0</IsEnabledForExternalChannels>
       <IsMSTeamsIntegrationEnabled>0</IsMSTeamsIntegrationEnabled>

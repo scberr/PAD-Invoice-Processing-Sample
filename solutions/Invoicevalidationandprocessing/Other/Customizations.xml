@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.24101.198" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.24101.00200">
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.25113.160" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.25114.00191">
   <Entities />
   <Roles />
   <Workflows />
@@ -95,6 +95,22 @@
       <statecode>0</statecode>
       <statuscode>1</statuscode>
     </connectionreference>
+    <connectionreference connectionreferencelogicalname="mss_sharedcommondataserviceforapps_6357c">
+      <connectionreferencedisplayname>Microsoft Dataverse Invoicevalidationandprocessing-6357c</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="mss_sharedcommondataserviceforapps_b27c2">
+      <connectionreferencedisplayname>Microsoft Dataverse Invoicevalidationandprocessing-b27c2</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
     <connectionreference connectionreferencelogicalname="mss_sharedkeyvault_b7cd9">
       <connectionreferencedisplayname>Azure Key Vault Invoicevalidationandprocessing-b7cd9</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_keyvault</connectorid>
@@ -135,8 +151,24 @@
       <statecode>0</statecode>
       <statuscode>1</statuscode>
     </connectionreference>
+    <connectionreference connectionreferencelogicalname="mss_shareduiflow_2382b">
+      <connectionreferencedisplayname>Desktop flows Invoicevalidationandprocessing-2382b</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_uiflow</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
     <connectionreference connectionreferencelogicalname="mss_shareduiflow_26620">
       <connectionreferencedisplayname>Desktop flows Invoicevalidationandprocessing-26620</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_uiflow</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="mss_shareduiflow_a0639">
+      <connectionreferencedisplayname>Desktop flows Invoicevalidationandprocessing-a0639</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_uiflow</connectorid>
       <iscustomizable>1</iscustomizable>
       <promptingbehavior>0</promptingbehavior>

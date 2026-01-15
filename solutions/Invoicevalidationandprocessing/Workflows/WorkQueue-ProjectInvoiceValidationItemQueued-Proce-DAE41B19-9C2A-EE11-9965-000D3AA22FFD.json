@@ -1,12 +1,12 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataserviceforapps_1": {
+      "shared_commondataserviceforapps-1": {
         "api": {
           "name": "shared_commondataserviceforapps"
         },
         "connection": {
-          "connectionReferenceLogicalName": "autocoe_DataverseAutoCoESatellitecurrent"
+          "connectionReferenceLogicalName": "mss_sharedcommondataserviceforapps_b27c2"
         },
         "runtimeSource": "embedded"
       },
@@ -43,6 +43,15 @@
         },
         "connection": {
           "connectionReferenceLogicalName": "mss_sharedoffice365_5cd95"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_commondataserviceforapps_1": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "autocoe_DataverseAutoCoESatellitecurrent"
         },
         "runtimeSource": "embedded"
       },
@@ -109,7 +118,7 @@
             "host": {
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
               "operationId": "SubscribeWebhookTrigger",
-              "connectionName": "shared_commondataserviceforapps_1"
+              "connectionName": "shared_commondataserviceforapps-1"
             }
           },
           "conditions": [
@@ -158,10 +167,7 @@
               "inputs": {
                 "parameters": {
                   "uiFlowId": "f6703049-4826-47a4-b826-77f6e5e8d52d",
-                  "runMode": "unattended",
-                  "item/TimeLogUsername": "@outputs('Get_TimeLogUsername')?['body/value']",
-                  "item/TimeLogPassword": "@outputs('Get_TimeLogPassword')?['body/value']",
-                  "item/ProjectCode": "@outputs('Analyse_Invoice_with_AI_Builder')?['body/responsev2/predictionOutput/labels/Project_023020132a3ef053e8294de5f8f7fdd1/value']"
+                  "runMode": "unattended"
                 },
                 "host": {
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_uiflow",
@@ -291,10 +297,7 @@
                   "inputs": {
                     "parameters": {
                       "uiFlowId": "e552f6b0-1559-482d-9b9a-a20317bc6c23",
-                      "runMode": "unattended",
-                      "item/AccountName": "Litware",
-                      "item/ContactName": "@outputs('Analyse_Invoice_with_AI_Builder')?['body/responsev2/predictionOutput/labels/Internal191c1dffae2cb003c54b93dfda140d76/value']",
-                      "item/Amount": "@outputs('Analyse_Invoice_with_AI_Builder')?['body/responsev2/predictionOutput/labels/Total_00809d0fb61b4acec40ff234df9712240d/value']"
+                      "runMode": "unattended"
                     },
                     "host": {
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_uiflow",
@@ -318,7 +321,7 @@
                     "host": {
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                       "operationId": "UpdateRecord",
-                      "connectionName": "shared_commondataserviceforapps_1"
+                      "connectionName": "shared_commondataserviceforapps-1"
                     }
                   },
                   "runAfter": {
